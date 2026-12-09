@@ -5,6 +5,8 @@ VisualStudioVersion = 17.4.33122.133
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PaymentAPI", "PaymentAPI\PaymentAPI.csproj", "{90632D8A-20A9-41C1-87ED-52CD36EE9F67}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PaymentAPI.Tests", "PaymentAPI.Tests\PaymentAPI.Tests.csproj", "{A42319CC-16EC-4A15-8E7B-A36474C5D023}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -15,6 +17,10 @@ Global
 		{90632D8A-20A9-41C1-87ED-52CD36EE9F67}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{90632D8A-20A9-41C1-87ED-52CD36EE9F67}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{90632D8A-20A9-41C1-87ED-52CD36EE9F67}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A42319CC-16EC-4A15-8E7B-A36474C5D023}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A42319CC-16EC-4A15-8E7B-A36474C5D023}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A42319CC-16EC-4A15-8E7B-A36474C5D023}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A42319CC-16EC-4A15-8E7B-A36474C5D023}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

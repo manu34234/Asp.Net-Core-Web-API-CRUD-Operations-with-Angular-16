@@ -1,0 +1,50 @@
+name: ci-cd
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.repository }}
+  cancel-in-progress: false
+
+jobs:
+  test:
+    runs-on: self-hosted
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Ejecutar tests del backend
+        run: |
+          docker run --rm \
+            --user "$(id -u):$(id -g)" \
+            -e HOME=/tmp \
+            -v "$PWD/PaymentAPI":/app \
+            -w /app \
+            mcr.microsoft.com/dotnet/sdk:7.0 \
+            dotnet test PaymentAPI.sln
+
+  build:
+    needs: test
+    runs-on: self-hosted
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Construir imágenes
+        run: docker compose build --no-cache
+
+  deploy:
+    needs: build
+    runs-on: self-hosted
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Desplegar stack
+        run: |
+          docker compose up -d --build --remove-orphans
+          docker compose ps

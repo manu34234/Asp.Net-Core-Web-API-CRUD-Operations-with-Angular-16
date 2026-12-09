@@ -1,0 +1,48 @@
+name: paymentapi-angular16-manu34234
+
+services:
+  frontend:
+    build:
+      context: ./PaymentApp
+      dockerfile: Dockerfile
+    ports:
+      - "172.21.10.55:4200:4200"
+    depends_on:
+      - backend
+
+  backend:
+    build:
+      context: ./PaymentAPI/PaymentAPI
+      dockerfile: Dockerfile
+    ports:
+      - "172.21.10.55:5287:5287"
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_URLS: http://0.0.0.0:5287
+      ConnectionStrings__DevConnection: "Server=db,1433;Database=PaymentDetailDB;User Id=sa;Password=PaymentDb_2026!;TrustServerCertificate=True;MultipleActiveResultSets=True;"
+    depends_on:
+      db:
+        condition: service_healthy
+
+
+  db:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_PID: Developer
+      MSSQL_SA_PASSWORD: "PaymentDb_2026!"
+    volumes:
+      - paymentapi_sqlserver_data:/var/opt/mssql
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "/opt/mssql-tools18/bin/sqlcmd -S 127.0.0.1 -U sa -P \"$${MSSQL_SA_PASSWORD}\" -C -b -Q \"SELECT 1\"",
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 30s
+
+volumes:
+  paymentapi_sqlserver_data:
